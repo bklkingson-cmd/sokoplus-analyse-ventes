@@ -1,0 +1,55 @@
+/// Une ligne = un client (sans email : donnée personnelle inutile au rapport)
+table Clients
+
+	column client_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = User
+
+	column nom_client
+		dataType: string
+		summarizeBy: none
+		sourceColumn: nom_client
+
+		annotation SummarizationSetBy = User
+
+	column type_client
+		dataType: string
+		summarizeBy: none
+		sourceColumn: type_client
+
+		annotation SummarizationSetBy = User
+
+	column ville
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = User
+
+	column pays
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = User
+
+	column date_inscription
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		annotation SummarizationSetBy = User
+
+	partition Clients = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "clients.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(EnTetes, {{"client_id", type text}, {"nom_client", type text}, {"type_client", type text}, {"ville", type text}, {"pays", type text}, {"date_inscription", type date}}, "en-US")
+				in
+				    Types

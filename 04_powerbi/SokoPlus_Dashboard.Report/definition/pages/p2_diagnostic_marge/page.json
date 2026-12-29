@@ -1,0 +1,15 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "p2_diagnostic_marge",
+  "displayName": "Diagnostic de la marge",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "annee2",
+      "target": "categorie2",
+      "type": "NoFilter"
+    }
+  ]
+}

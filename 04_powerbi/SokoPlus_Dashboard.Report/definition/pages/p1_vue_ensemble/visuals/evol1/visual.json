@@ -1,0 +1,144 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "evol1",
+  "position": {
+    "x": 20,
+    "y": 208,
+    "z": 6000,
+    "height": 82,
+    "width": 1240,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Évol CA %"
+                }
+              },
+              "queryRef": "_Mesures.Évol CA %",
+              "nativeQueryRef": "Évol CA %",
+              "displayName": "CA sur un an"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Évol Marge %"
+                }
+              },
+              "queryRef": "_Mesures.Évol Marge %",
+              "nativeQueryRef": "Évol Marge %",
+              "displayName": "Marge sur un an"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Écart Taux de Marge (pts)"
+                }
+              },
+              "queryRef": "_Mesures.Écart Taux de Marge (pts)",
+              "nativeQueryRef": "Écart Taux de Marge (pts)",
+              "displayName": "Taux de marge, en points"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Taux de Remise"
+                }
+              },
+              "queryRef": "_Mesures.Taux de Remise",
+              "nativeQueryRef": "Taux de Remise",
+              "displayName": "Taux de remise"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Mesures"
+                    }
+                  },
+                  "Property": "Atteinte Objectif %"
+                }
+              },
+              "queryRef": "_Mesures.Atteinte Objectif %",
+              "nativeQueryRef": "Atteinte Objectif %",
+              "displayName": "Objectif atteint"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "layout": [
+        {
+          "properties": {
+            "columnCount": {
+              "expr": {
+                "Literal": {
+                  "Value": "5L"
+                }
+              }
+            },
+            "orientation": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

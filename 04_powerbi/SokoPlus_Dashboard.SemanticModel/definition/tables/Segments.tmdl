@@ -1,0 +1,56 @@
+/// Résultat de la segmentation RFM du notebook Python
+table Segments
+
+	column client_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = User
+
+	column recence_j
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: recence_j
+
+		annotation SummarizationSetBy = User
+
+	column frequence
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: frequence
+
+		annotation SummarizationSetBy = User
+
+	column montant
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: montant
+
+		annotation SummarizationSetBy = User
+
+	column score_rfm
+		dataType: string
+		summarizeBy: none
+		sourceColumn: score_rfm
+
+		annotation SummarizationSetBy = User
+
+	column segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = User
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "segments_clients.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(EnTetes, {{"client_id", type text}, {"recence_j", Int64.Type}, {"frequence", Int64.Type}, {"montant", type number}, {"score_rfm", type text}, {"segment", type text}}, "en-US")
+				in
+				    Types

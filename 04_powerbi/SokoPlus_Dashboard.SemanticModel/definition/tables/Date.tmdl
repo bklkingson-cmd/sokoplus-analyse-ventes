@@ -1,0 +1,66 @@
+/// Table de dates, du 1er janvier 2025 au 31 décembre 2026, marquée comme telle
+table Date
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		isNameInferred
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column 'Année' = YEAR([Date])
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Numéro mois' = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Mois' = FORMAT([Date], "MMMM", "fr-FR")
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Numéro mois'
+
+		annotation SummarizationSetBy = User
+
+	column 'Trimestre' = "T" & QUARTER([Date])
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Ordre mois' = YEAR([Date]) * 100 + MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column 'Mois et année' = FORMAT([Date], "MMM yy", "fr-FR")
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Ordre mois'
+
+		annotation SummarizationSetBy = User
+
+	column 'Trimestre et année' = YEAR([Date]) & " T" & QUARTER([Date])
+		dataType: string
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Date = calculated
+		mode: import
+		source = CALENDAR(DATE(2025, 1, 1), DATE(2026, 12, 31))

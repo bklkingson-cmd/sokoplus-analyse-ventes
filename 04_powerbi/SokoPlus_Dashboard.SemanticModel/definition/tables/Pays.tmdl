@@ -1,0 +1,14 @@
+/// Le filtre commun aux ventes et aux objectifs
+table Pays
+
+	column pays
+		dataType: string
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: Clients[pays]
+
+		annotation SummarizationSetBy = User
+
+	partition Pays = calculated
+		mode: import
+		source = DISTINCT(Clients[pays])

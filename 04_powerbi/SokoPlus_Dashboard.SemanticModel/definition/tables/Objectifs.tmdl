@@ -1,0 +1,44 @@
+/// Objectif de CA 2026, par pays et par mois
+table Objectifs
+
+	column pays
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = User
+
+	column ville
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = User
+
+	column mois
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = User
+
+	column objectif_ca
+		dataType: double
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: objectif_ca
+
+		annotation SummarizationSetBy = User
+
+	partition Objectifs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "objectifs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    EnTetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(EnTetes, {{"pays", type text}, {"ville", type text}, {"mois", type date}, {"objectif_ca", type number}}, "en-US")
+				in
+				    Types

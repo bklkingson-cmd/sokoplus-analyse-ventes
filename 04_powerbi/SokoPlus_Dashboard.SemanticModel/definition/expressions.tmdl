@@ -1,0 +1,4 @@
+/// Dossier des fichiers nettoyés. À adapter si vous déplacez le projet (terminer par une barre oblique inverse)
+expression DossierDonnees = "H:\Personnel\Analyse de Donnees Pratique\Bootcamp Data Analyst\drive-download-20261221T142824Z-1-001\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+	annotation PBI_ResultType = Text

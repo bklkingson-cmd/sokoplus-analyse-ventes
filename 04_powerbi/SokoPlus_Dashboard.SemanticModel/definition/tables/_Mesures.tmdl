@@ -1,0 +1,136 @@
+/// Toutes les mesures du rapport, rangées par dossier
+table _Mesures
+
+	/// Ce que les clients paient, remise déduite
+	measure 'CA Net' = SUM(Ventes[ca_net])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Ventes au prix affiché, avant remise
+	measure 'CA Brut' = SUM(Ventes[ca_brut])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Montant total des remises accordées
+	measure 'Remises' = SUM(Ventes[montant_remise])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Ce qui reste après le coût d'achat
+	measure 'Marge Brute' = SUM(Ventes[marge_brute])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Une commande a plusieurs lignes : on compte les numéros distincts
+	measure 'Nb Commandes' = DISTINCTCOUNT(Ventes[commande_id])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Clients ayant acheté au moins une fois sur la période
+	measure 'Clients Actifs' = DISTINCTCOUNT(Ventes[client_id])
+		formatString: #,0
+		displayFolder: 1. Bases
+
+	/// Marge gardée sur 100 $ vendus. DIVIDE évite l'erreur quand il n'y a pas de vente
+	measure 'Taux de Marge' = DIVIDE([Marge Brute], [CA Net])
+		formatString: 0.0%
+		displayFolder: 2. Taux
+
+	/// Part du prix affiché laissée au client
+	measure 'Taux de Remise' = DIVIDE([Remises], [CA Brut])
+		formatString: 0.0%
+		displayFolder: 2. Taux
+
+	/// Montant moyen d'une commande
+	measure 'Panier Moyen' = DIVIDE([CA Net], [Nb Commandes])
+		formatString: #,0.00
+		displayFolder: 2. Taux
+
+	/// Le CA de la même période, un an plus tôt
+	measure 'CA N-1' = CALCULATE([CA Net], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 3. Comparaison
+
+	/// La marge de la même période, un an plus tôt
+	measure 'Marge N-1' = CALCULATE([Marge Brute], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: #,0
+		displayFolder: 3. Comparaison
+
+	/// Le taux de marge un an plus tôt
+	measure 'Taux de Marge N-1' = CALCULATE([Taux de Marge], SAMEPERIODLASTYEAR('Date'[Date]))
+		formatString: 0.0%
+		displayFolder: 3. Comparaison
+
+	/// Progression du CA sur un an
+	measure 'Évol CA %' = DIVIDE([CA Net] - [CA N-1], [CA N-1])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Comparaison
+
+	/// Progression de la marge sur un an
+	measure 'Évol Marge %' = DIVIDE([Marge Brute] - [Marge N-1], [Marge N-1])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3. Comparaison
+
+	/// Différence entre deux taux : elle se lit en points, pas en %
+	measure 'Écart Taux de Marge (pts)' = IF(NOT ISBLANK([Taux de Marge N-1]), ([Taux de Marge] - [Taux de Marge N-1]) * 100)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 3. Comparaison
+
+	/// Les objectifs n'existent que pour 2026
+	measure 'Objectif CA' = SUM(Objectifs[objectif_ca])
+		formatString: #,0
+		displayFolder: 4. Objectifs
+
+	/// Réalisé 2026 sur objectif 2026. Vide si un canal est choisi, car il n'y a pas d'objectif par canal
+	measure 'Atteinte Objectif %' = IF(NOT ISFILTERED(Ventes[canal]), DIVIDE(CALCULATE([CA Net], KEEPFILTERS('Date'[Année] = 2026)), [Objectif CA]))
+		formatString: 0.0%
+		displayFolder: 4. Objectifs
+
+	/// Ils ralentissent, mais ont commandé il y a moins de six mois
+	measure 'Clients à Risque' = CALCULATE(COUNTROWS(Segments), Segments[segment] = "À risque")
+		formatString: #,0
+		displayFolder: 5. Clients
+
+	/// Aucune commande depuis plus de six mois
+	measure 'Clients Perdus' = CALCULATE(COUNTROWS(Segments), Segments[segment] = "Perdus")
+		formatString: #,0
+		displayFolder: 5. Clients
+
+	/// Récents, fréquents, gros montants
+	measure 'Clients Champions' = CALCULATE(COUNTROWS(Segments), Segments[segment] = "Champions")
+		formatString: #,0
+		displayFolder: 5. Clients
+
+	/// CA 2025-2026 de ces clients
+	measure 'CA des Clients à Risque' = CALCULATE(SUM(Segments[montant]), Segments[segment] = "À risque")
+		formatString: #,0
+		displayFolder: 5. Clients
+
+	/// CA 2025-2026 du client
+	measure 'Montant Client' = SUM(Segments[montant])
+		formatString: #,0
+		displayFolder: 5. Clients
+
+	/// Titre qui se met à jour avec les filtres
+	measure 'Titre Synthèse' = IF(ISBLANK([Évol CA %]), "Indicateurs de la période (aucune année précédente pour comparer)", "CA " & FORMAT([Évol CA %], "+0.0%;-0.0%") & " et taux de marge " & FORMAT([Écart Taux de Marge (pts)], "+0.00;-0.00") & " pt sur un an")
+		displayFolder: 6. Titres
+
+	/// Nomme le couple pays et canal qui accorde le plus de remises
+	measure 'Titre Remises' =
+			VAR Combinaisons = SUMMARIZE(Ventes, Pays[pays], Ventes[canal])
+			VAR PlusForte = TOPN(1, Combinaisons, [Taux de Remise], DESC)
+			RETURN
+				"Remise la plus forte : " & MAXX(PlusForte, Pays[pays]) & " · " & MAXX(PlusForte, Ventes[canal]) & ", " & FORMAT(MAXX(PlusForte, [Taux de Remise]), "0.0%")
+		displayFolder: 6. Titres
+
+	column Vide
+		isHidden
+		isNameInferred
+		summarizeBy: none
+		sourceColumn: [Vide]
+
+		annotation SummarizationSetBy = User
+
+	partition _Mesures = calculated
+		mode: import
+		source = ROW("Vide", BLANK())
