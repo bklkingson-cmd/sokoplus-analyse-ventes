@@ -2,7 +2,7 @@
 
 Le rapport est livré au format **projet Power BI** (`.pbip`). C'est un format officiel de Power BI Desktop, écrit en fichiers texte : Git peut donc suivre chaque changement.
 
-> **À savoir :** le modèle et les pages ont été vérifiés avec la bibliothèque et les schémas de Microsoft, mais le rapport n'a pas encore été ouvert dans Power BI Desktop. C'est à vous de faire ce premier contrôle, avec le tableau de la section 2.
+> **Vérifié :** le rapport a été ouvert et actualisé dans Power BI Desktop. Les indicateurs visibles sur les captures correspondent au tableau de la section 2.
 
 ## 1. Ouvrir le rapport
 1. Installez une version récente de Power BI Desktop.

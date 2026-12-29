@@ -4,7 +4,7 @@
 
 > Projet de fin de bootcamp DataLendo. Entreprise et données fictives.
 
-![CA net et taux de marge par mois](images/01_ca_et_taux_de_marge.png)
+![Tableau de bord Power BI, vue d'ensemble](images/dashboard_page1.png)
 
 ## Le contexte
 SokoPlus Distribution approvisionne des commerçants dans six capitales africaines. En 2026, ses ventes progressent nettement, mais sa rentabilité baisse. La Directrice commerciale veut savoir **où la marge se perd, pourquoi, et que faire en 2027**.
@@ -39,7 +39,20 @@ flowchart LR
 | 3 | Python | Visualisation, chiffrage des deux causes en dollars, segmentation RFM de 882 clients |
 | 4 | Power BI | Modèle en étoile, mesures DAX, rapport de 3 pages : une page, une question |
 
-## Aperçu
+## Le tableau de bord Power BI
+**Diagnostic de la marge : où perd-on de l'argent ?**
+
+![Diagnostic de la marge](images/dashboard_page2.png)
+
+**Clients : qui faut-il protéger ?**
+
+![Segmentation des clients](images/dashboard_page3.png)
+
+## Les analyses Python
+**Deux marches dans le taux de marge, en avril puis en juillet 2026**
+
+![CA net et taux de marge par mois](images/01_ca_et_taux_de_marge.png)
+
 **Les remises triplent à deux endroits précis**
 
 ![Taux de remise par pays et canal](images/02_remises_pays_canal.png)
